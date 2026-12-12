@@ -25,16 +25,37 @@ function toast(msg) {
   toast.t = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
+// Token sesji trzymany w przeglądarce i wysyłany w nagłówku — nie polegamy tylko na ciasteczku,
+// bo część przeglądarek (np. wbudowane w aplikacje) potrafi go nie odesłać.
+const TOKEN_KEY = 'dz_owner_token';
+const tokenStore = {
+  get() { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } },
+  set(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch { /* brak dostępu — zostaje ciasteczko */ } },
+  clear() { try { localStorage.removeItem(TOKEN_KEY); } catch { /* */ } },
+};
+let timer; // automatyczne odświeżanie panelu
+let sessionEpoch = 0; // rośnie przy każdym logowaniu/wylogowaniu — stare odpowiedzi są ignorowane
+
 async function api(path, opts = {}) {
-  const res = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json' } });
+  const token = tokenStore.get();
+  const epoch = sessionEpoch;
+  const res = await fetch(path, {
+    ...opts,
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+  });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401 && !path.endsWith('/login')) { showLogin(); throw new Error(data.error || 'Zaloguj się.'); }
+  if (res.status === 401 && !path.endsWith('/login')) {
+    // odpowiedź na zapytanie sprzed zalogowania nie może wylogować świeżej sesji
+    if (epoch === sessionEpoch) { tokenStore.clear(); showLogin(); }
+    throw new Error(data.error || 'Zaloguj się.');
+  }
   if (!res.ok) throw new Error(data.error || 'Błąd.');
   return data;
 }
 
 // ---------- logowanie ----------
 function showLogin() {
+  clearInterval(timer);
   $('#appView').classList.add('hidden');
   $('#loginView').classList.remove('hidden');
   setTimeout(() => $('#pw').focus(), 30);
@@ -44,12 +65,19 @@ $('#loginForm').addEventListener('submit', async (e) => {
   const err = $('#loginError');
   err.classList.add('hidden');
   try {
-    await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) });
+    const res = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) });
+    sessionEpoch++;
+    if (res.token) tokenStore.set(res.token);
     $('#pw').value = '';
-    start();
+    await start();
   } catch (ex) { err.textContent = ex.message; err.classList.remove('hidden'); }
 });
-$('#logoutBtn').addEventListener('click', async () => { await api('/api/admin/logout', { method: 'POST', body: '{}' }); showLogin(); });
+$('#logoutBtn').addEventListener('click', async () => {
+  await api('/api/admin/logout', { method: 'POST', body: '{}' }).catch(() => {});
+  sessionEpoch++;
+  tokenStore.clear();
+  showLogin();
+});
 
 // ---------- dane ----------
 async function refresh() {
@@ -324,7 +352,6 @@ $('#addBookingBtn').addEventListener('click', () => openAdd());
 $('#addBlockBtn').addEventListener('click', openBlock);
 
 // ---------- start ----------
-let timer;
 async function start() {
   if (!state.cfg) state.cfg = await api('/api/config');
   $('#loginView').classList.add('hidden');
@@ -335,6 +362,8 @@ async function start() {
 }
 
 (async () => {
+  const epoch = sessionEpoch;
   const me = await api('/api/admin/me').catch(() => ({ owner: false }));
-  if (me.owner) start(); else showLogin();
+  if (epoch !== sessionEpoch) return; // w międzyczasie ktoś się zalogował
+  if (me.owner) start(); else { tokenStore.clear(); showLogin(); }
 })();
