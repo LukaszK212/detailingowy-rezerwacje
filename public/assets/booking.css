@@ -3,8 +3,7 @@
 .small { font-size: 13px; }
 
 .hero { padding: clamp(24px, 6vw, 64px) 0 28px; border-bottom: 1px solid var(--rule); }
-.hero-title { font-size: clamp(56px, 10vw, 132px); margin: 14px 0 18px; }
-.hero-title .script { font-size: .78em; vertical-align: .08em; margin: 0 .06em; }
+.hero-title { font-size: clamp(56px, 10vw, 132px); margin: 14px 0 .42em; }
 .hero-lead { max-width: 560px; color: var(--ink-muted); margin: 0; font-size: 17px; }
 
 .steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 28px 0; flex-wrap: wrap; }
@@ -130,8 +129,7 @@
 
 /* potwierdzenie */
 .done { padding: clamp(24px, 5vw, 48px); }
-.done-title { font-size: clamp(56px, 9vw, 100px); margin: 10px 0 16px; }
-.done-title .script { font-size: .9em; }
+.done-title { font-size: clamp(56px, 9vw, 100px); margin: 10px 0 .3em; }
 .done-lead { color: var(--ink-muted); max-width: 520px; margin: 0 0 28px; }
 .done-code { display: inline-flex; flex-direction: column; gap: 6px; padding: 16px 22px; border: 1px dashed var(--gold); border-radius: 12px; margin-bottom: 26px; }
 .done-code strong { font-size: 42px; letter-spacing: .12em; color: var(--gold-soft); }

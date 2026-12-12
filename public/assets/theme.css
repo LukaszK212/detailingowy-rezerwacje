@@ -52,6 +52,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .mono.gold, .gold { color: var(--gold); }
 .script { font-family: var(--script); font-weight: 400; color: var(--gold); text-transform: none; letter-spacing: 0; }
 .display { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: .95; }
+/* Italianno ma bardzo małe litery — w dużych nagłówkach powiększamy je, żeby optycznie zrównać się z wersalikami */
+.display .script { font-size: 1.3em; line-height: .5; vertical-align: -.02em; padding: 0 .05em 0 .02em; }
 
 /* ---- pasek górny ---- */
 .topbar {

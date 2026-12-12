@@ -6,7 +6,6 @@
 .login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
 .login-card { width: min(420px, 100%); padding: 36px; display: flex; flex-direction: column; gap: 20px; }
 .login-card h1 { font-size: 52px; margin: 0; }
-.login-card .script { font-size: .8em; }
 
 /* statystyki */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 24px; }
