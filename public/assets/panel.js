@@ -214,8 +214,8 @@ async function patchBooking(id, body, msg) {
     await api(`/api/admin/bookings/${id}`, { method: 'PATCH', body: JSON.stringify(body) });
     await refresh();
     toast(msg);
-    if ($('#detailModal').open) openDetail(id);
-  } catch (e) { toast(e.message); }
+    return true;
+  } catch (e) { toast(e.message); return false; }
 }
 
 $('#detailModal').addEventListener('click', (e) => {
@@ -224,11 +224,17 @@ $('#detailModal').addEventListener('click', (e) => {
   if (sb) {
     const s = sb.dataset.status;
     if (s === 'anulowana' && !confirm('Anulować tę rezerwację? Termin zwolni się dla innych klientów.')) return;
-    return patchBooking(id, { status: s }, `Status: ${STATUS_LABEL[s]}`);
+    // bez przerysowania karty — wpisane, niezapisane notatki i cena zostają
+    return patchBooking(id, { status: s }, `Status: ${STATUS_LABEL[s]}`).then((ok) => {
+      if (ok) document.querySelectorAll('#detailModal [data-status]').forEach((x) => x.classList.toggle('on', x.dataset.status === s));
+    });
   }
   if (e.target.id === 'dSave') {
+    const btn = e.target;
     const price = Number($('#dPrice').value);
-    return patchBooking(id, { owner_notes: $('#dNotes').value, price: Number.isInteger(price) && price >= 0 ? price : undefined }, 'Zapisano');
+    btn.disabled = true;
+    return patchBooking(id, { owner_notes: $('#dNotes').value, price: Number.isInteger(price) && price >= 0 ? price : undefined }, 'Zapisano')
+      .then((ok) => { if (ok) $('#detailModal').close(); else btn.disabled = false; });
   }
 });
 
