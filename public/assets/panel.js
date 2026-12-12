@@ -229,6 +229,7 @@ function openDetail(id) {
       <dt>Utworzono</dt><dd class="muted">${b.created_at.replace('T', ' ')}</dd>
     </dl>
     <div class="modal-foot">
+      <button class="btn danger" id="dDelete" style="margin-right:auto">Usuń wizytę</button>
       <button class="btn ghost" data-close>Zamknij</button>
       <button class="btn" id="dSave">Zapisz</button>
     </div>`;
@@ -256,6 +257,15 @@ $('#detailModal').addEventListener('click', (e) => {
     return patchBooking(id, { status: s }, `Status: ${STATUS_LABEL[s]}`).then((ok) => {
       if (ok) document.querySelectorAll('#detailModal [data-status]').forEach((x) => x.classList.toggle('on', x.dataset.status === s));
     });
+  }
+  if (e.target.id === 'dDelete') {
+    const b = state.bookings.find((x) => x.id === Number(id));
+    const when = b ? `${shortDate(b.start)} ${b.start.slice(11)}` : '';
+    if (!confirm(`Usunąć na stałe wizytę ${b ? `${b.name} (${b.car}), ${when}` : ''}?\n\nTego nie da się cofnąć. Jeśli klient tylko odwołał, lepiej ustaw status „Anulowana”.`)) return;
+    e.target.disabled = true;
+    return api(`/api/admin/bookings/${id}`, { method: 'DELETE' })
+      .then(async () => { $('#detailModal').close(); await refresh(); toast('Wizyta usunięta'); })
+      .catch((ex) => { e.target.disabled = false; toast(ex.message); });
   }
   if (e.target.id === 'dSave') {
     const btn = e.target;
