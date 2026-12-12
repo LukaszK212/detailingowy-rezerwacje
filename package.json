@@ -1,0 +1,17 @@
+{
+  "name": "detailingowy-rezerwacje",
+  "version": "1.0.0",
+  "private": true,
+  "description": "System rezerwacji online dla Detailingowy (Bystrzyca Kłodzka) + panel właściciela",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

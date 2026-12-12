@@ -1,0 +1,47 @@
+<!--
+  PRZYCISK „ZAREZERWUJ” DO WKLEJENIA NA detailingowy.eu
+  ------------------------------------------------------
+  1) Zmień adres w href na adres, pod którym działa system rezerwacji
+     (np. https://rezerwacja.detailingowy.eu/ — subdomena wskazująca na ten serwer).
+  2) Wklej WARIANT A w menu/nawigacji (np. obok numeru telefonu),
+     a WARIANT B w sekcji „Kontakt — Umów termin”.
+  3) Opcjonalnie: link z parametrem ?usluga=… otwiera rezerwację z zaznaczoną usługą,
+     np. przy kartach usług: .../?usluga=ceramika  (id usług: mycie, dekontaminacja,
+     korekta-1, korekta-2, ceramika, ppf, wnetrze, reflektory, skora).
+  Style korzystają z tych samych fontów i kolorów co strona (Big Shoulders / JetBrains Mono, złoto #d4af37).
+-->
+
+<style>
+  .dz-book {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px; border-radius: 999px;
+    background: #d4af37; color: #0b0a08; border: 1px solid #d4af37;
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500;
+    letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+    transition: background .2s, box-shadow .2s, transform .15s;
+  }
+  .dz-book:hover { background: #ecd17a; box-shadow: 0 0 0 4px rgba(212,175,55,.18); }
+  .dz-book:active { transform: translateY(1px); }
+  .dz-book .dz-dot { width: 7px; height: 7px; border-radius: 50%; background: #0b0a08; }
+
+  /* wariant mniejszy — do nawigacji */
+  .dz-book.dz-small { padding: 10px 18px; font-size: 11px; }
+
+  /* wariant „pływający” na telefonach */
+  @media (max-width: 760px) {
+    .dz-book.dz-float {
+      position: fixed; right: 16px; bottom: 16px; z-index: 9999;
+      box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    }
+  }
+</style>
+
+<!-- WARIANT A: w nawigacji -->
+<a class="dz-book dz-small" href="https://rezerwacja.detailingowy.eu/">
+  <span class="dz-dot"></span>Zarezerwuj
+</a>
+
+<!-- WARIANT B: w sekcji kontakt / hero (na telefonie przykleja się w prawym dolnym rogu) -->
+<a class="dz-book dz-float" href="https://rezerwacja.detailingowy.eu/">
+  <span class="dz-dot"></span>Zarezerwuj termin →
+</a>

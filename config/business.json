@@ -1,0 +1,31 @@
+{
+  "name": "Detailingowy",
+  "owner": "Sebastian Suchta",
+  "city": "Bystrzyca Kłodzka",
+  "postcode": "57-500",
+  "phone": "+48 600 735 133",
+  "phoneHref": "tel:+48600735133",
+  "website": "https://detailingowy.eu/",
+  "timezone": "Europe/Warsaw",
+
+  "hours": {
+    "1": ["09:00", "18:00"],
+    "2": ["09:00", "18:00"],
+    "3": ["09:00", "18:00"],
+    "4": ["09:00", "18:00"],
+    "5": ["09:00", "18:00"],
+    "6": ["10:00", "14:00"],
+    "0": null
+  },
+
+  "slotStepMinutes": 30,
+  "workdayMinutes": 480,
+  "minLeadHours": 12,
+  "maxDaysAhead": 60,
+
+  "carSizes": [
+    { "id": "S", "label": "Małe / miejskie", "hint": "np. Yaris, Fabia, Corsa", "priceMultiplier": 1 },
+    { "id": "M", "label": "Średnie / sedan", "hint": "np. Octavia, Golf, Passat, A4", "priceMultiplier": 1.15 },
+    { "id": "L", "label": "SUV / kombi / van", "hint": "np. X5, Kodiaq, Sprinter", "priceMultiplier": 1.3 }
+  ]
+}

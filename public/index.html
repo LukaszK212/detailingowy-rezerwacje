@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zarezerwuj termin — Detailingowy · Bystrzyca Kłodzka</title>
+  <meta name="description" content="Rezerwacja online: korekta lakieru, powłoki ceramiczne, folia PPF, detailing wnętrza. Detailingowy — Sebastian Suchta, Bystrzyca Kłodzka.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23d4af37'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Italianno&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/booking.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://detailingowy.eu/" aria-label="Detailingowy — strona główna">
+      <span class="brand-dot"></span><span class="brand-name">Detailingowy</span>
+    </a>
+    <div class="topbar-right">
+      <a class="pill back-link" href="https://detailingowy.eu/">← <span>Wróć na stronę</span></a>
+      <a class="pill" id="phoneLink" href="tel:+48600735133"><span class="dot"></span><span id="phoneText">600 735 133</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="mono"><span class="gold">// Rezerwacja online</span> &nbsp;—&nbsp; Bystrzyca Kłodzka</p>
+      <h1 class="display hero-title">Umów <span class="script">swój</span> termin.</h1>
+      <p class="hero-lead">Wybierz usługi, wolny termin i zostaw kontakt. Po rezerwacji Sebastian oddzwoni, żeby potwierdzić szczegóły.</p>
+    </section>
+
+    <ol class="steps" id="steps" aria-label="Kroki rezerwacji">
+      <li data-step="1" class="active"><span>01</span> Usługi</li>
+      <li data-step="2"><span>02</span> Termin</li>
+      <li data-step="3"><span>03</span> Dane</li>
+      <li data-step="4"><span>04</span> Gotowe</li>
+    </ol>
+
+    <div class="layout">
+      <div class="main">
+        <!-- KROK 1 -->
+        <section class="panel" data-panel="1">
+          <div class="panel-head">
+            <p class="mono gold">// 01</p>
+            <h2 class="display">Wielkość auta</h2>
+          </div>
+          <div class="sizes" id="sizes" role="radiogroup" aria-label="Wielkość auta"></div>
+
+          <div class="panel-head">
+            <p class="mono gold">// 02</p>
+            <h2 class="display">Co robimy?</h2>
+            <p class="muted">Możesz zaznaczyć kilka usług. Ceny są orientacyjne — ostateczną wycenę potwierdzamy po oględzinach auta.</p>
+          </div>
+          <div class="services" id="services"></div>
+          <p class="custom-note">// Indywidualny pakiet? <a href="tel:+48600735133" class="gold">Zadzwoń</a>, ustalmy zakres.</p>
+
+          <div class="nav-row">
+            <span></span>
+            <button class="btn" id="toStep2" disabled>Wybierz termin →</button>
+          </div>
+        </section>
+
+        <!-- KROK 2 -->
+        <section class="panel hidden" data-panel="2">
+          <div class="panel-head">
+            <p class="mono gold">// 03</p>
+            <h2 class="display">Wybierz dzień</h2>
+            <p class="muted" id="modeHint"></p>
+          </div>
+          <div class="calendar card">
+            <div class="cal-head">
+              <button class="cal-nav" id="calPrev" aria-label="Poprzedni miesiąc">‹</button>
+              <div class="display cal-title" id="calTitle"></div>
+              <button class="cal-nav" id="calNext" aria-label="Następny miesiąc">›</button>
+            </div>
+            <div class="cal-grid cal-dow">
+              <span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>Sb</span><span>Nd</span>
+            </div>
+            <div class="cal-grid" id="calDays"></div>
+            <div class="cal-legend mono">
+              <span><i class="lg free"></i>wolne</span><span><i class="lg full"></i>brak miejsc</span><span><i class="lg closed"></i>zamknięte</span>
+            </div>
+          </div>
+
+          <div class="slots-wrap hidden" id="slotsWrap">
+            <div class="panel-head">
+              <p class="mono gold">// 04</p>
+              <h2 class="display" id="slotsTitle">Godzina</h2>
+            </div>
+            <div class="slots" id="slots"></div>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn ghost" data-back="1">← Usługi</button>
+            <button class="btn" id="toStep3" disabled>Dalej →</button>
+          </div>
+        </section>
+
+        <!-- KROK 3 -->
+        <section class="panel hidden" data-panel="3">
+          <div class="panel-head">
+            <p class="mono gold">// 05</p>
+            <h2 class="display">Twoje dane</h2>
+          </div>
+          <form id="form" class="form-grid" novalidate>
+            <div class="field"><label for="f-name">Imię i nazwisko *</label><input id="f-name" name="name" autocomplete="name" required maxlength="80"></div>
+            <div class="field"><label for="f-phone">Telefon *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="np. 600 000 000"></div>
+            <div class="field"><label for="f-email">E-mail <span class="opt">(opcjonalnie)</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+            <div class="field"><label for="f-car">Marka i model auta *</label><input id="f-car" name="car" required maxlength="80" placeholder="np. BMW 320d, 2017"></div>
+            <div class="field wide"><label for="f-notes">Uwagi <span class="opt">(opcjonalnie)</span></label><textarea id="f-notes" name="notes" maxlength="1000" placeholder="Stan auta, na czym Ci zależy, pytania…"></textarea></div>
+            <div class="hp" aria-hidden="true"><label>Strona www<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent wide">
+              <input type="checkbox" name="consent" id="f-consent">
+              <span>Wyrażam zgodę na przetwarzanie moich danych w celu realizacji rezerwacji i kontaktu w jej sprawie. *</span>
+            </label>
+            <div class="error-box wide hidden" id="formError" role="alert"></div>
+            <div class="nav-row wide">
+              <button class="btn ghost" type="button" data-back="2">← Termin</button>
+              <button class="btn" type="submit" id="submitBtn">Zarezerwuj termin</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- KROK 4 -->
+        <section class="panel hidden" data-panel="4">
+          <div class="done card">
+            <p class="mono gold">// Rezerwacja przyjęta</p>
+            <h2 class="display done-title">Dziękujemy<span class="script">!</span></h2>
+            <p class="done-lead">Twój termin jest zarezerwowany. Oddzwonimy, żeby go potwierdzić i doprecyzować zakres prac.</p>
+            <div class="done-code">
+              <span class="label">Numer rezerwacji</span>
+              <strong id="doneCode" class="display"></strong>
+            </div>
+            <dl class="done-list" id="doneList"></dl>
+            <div class="done-actions">
+              <button class="btn" id="icsBtn">Dodaj do kalendarza</button>
+              <a class="btn ghost" href="https://detailingowy.eu/">Wróć na stronę</a>
+            </div>
+            <p class="muted small">Chcesz coś zmienić lub odwołać? Zadzwoń: <a class="gold" id="donePhone" href="tel:+48600735133">600 735 133</a> i podaj numer rezerwacji.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="summary card" id="summary" aria-live="polite">
+        <p class="mono gold">// Podsumowanie</p>
+        <div id="sumServices" class="sum-services"><p class="muted">Nie wybrano jeszcze usług.</p></div>
+        <div class="sum-row"><span class="label">Auto</span><span id="sumSize">—</span></div>
+        <div class="sum-row"><span class="label">Czas pracy</span><span id="sumDuration">—</span></div>
+        <div class="sum-row"><span class="label">Termin</span><span id="sumDate">—</span></div>
+        <div class="sum-total">
+          <span class="label">Szacunkowo</span>
+          <span class="display" id="sumPrice">0 zł</span>
+        </div>
+        <p class="muted small">Płatność na miejscu po odbiorze auta.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span class="mono">© <span id="year"></span> Detailingowy · Sebastian Suchta</span>
+    <span class="mono" id="hoursFoot">Pon—Pt 09:00—18:00 · Sob 10:00—14:00</span>
+  </footer>
+
+  <div class="mobile-bar" id="mobileBar">
+    <div><span class="label">Szacunkowo</span><strong class="display" id="mbPrice">0 zł</strong></div>
+    <span class="mono" id="mbInfo">Wybierz usługi</span>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/assets/booking.js" type="module"></script>
+</body>
+</html>

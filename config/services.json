@@ -1,0 +1,83 @@
+[
+  {
+    "id": "mycie",
+    "name": "Mycie detailingowe",
+    "symbol": "H₂O",
+    "desc": "Pre-wash, piana aktywna, bezpieczne mycie dwuwiadrowe, felgi i opony, osuszanie mikrofibrą.",
+    "price": 250,
+    "durationMin": 180,
+    "excludes": ["dekontaminacja", "ceramika"]
+  },
+  {
+    "id": "dekontaminacja",
+    "name": "Mycie + dekontaminacja",
+    "symbol": "Fe",
+    "desc": "Mycie detailingowe, deironizacja, glinkowanie lakieru i zabezpieczenie sealantem.",
+    "price": 450,
+    "durationMin": 300,
+    "excludes": ["mycie", "ceramika"]
+  },
+  {
+    "id": "korekta-1",
+    "name": "Korekta lakieru · one-step",
+    "symbol": "∞",
+    "desc": "Jednoetapowe polerowanie maszynowe. Usuwa hologramy i lekkie rysy, przywraca głęboki połysk.",
+    "price": 1200,
+    "durationMin": 480,
+    "excludes": ["korekta-2", "ceramika"]
+  },
+  {
+    "id": "korekta-2",
+    "name": "Korekta lakieru · pełna",
+    "symbol": "∞∞",
+    "desc": "Wieloetapowa korekta (cut, polish, finish) pod światłem inspekcyjnym, z pomiarem grubości lakieru.",
+    "price": 2200,
+    "durationMin": 960,
+    "excludes": ["korekta-1"]
+  },
+  {
+    "id": "ceramika",
+    "name": "Powłoka ceramiczna",
+    "symbol": "◆",
+    "desc": "Pakiet z myciem, dekontaminacją i korektą one-step. Twarda, hydrofobowa ochrona lakieru do 5 lat.",
+    "price": 2800,
+    "durationMin": 960,
+    "excludes": ["mycie", "dekontaminacja", "korekta-1"]
+  },
+  {
+    "id": "ppf",
+    "name": "Folia PPF · pakiet przód",
+    "symbol": "PPF",
+    "desc": "Maska, zderzak, błotniki i lusterka. Bezbarwna tarcza przed kamieniami i odpryskami.",
+    "price": 3800,
+    "durationMin": 1440,
+    "excludes": []
+  },
+  {
+    "id": "wnetrze",
+    "name": "Detailing wnętrza + pranie tapicerki",
+    "symbol": "⌂",
+    "desc": "Pranie ekstrakcyjne, czyszczenie sufitu i plastików, dezynfekcja klimatyzacji.",
+    "price": 650,
+    "durationMin": 360,
+    "excludes": []
+  },
+  {
+    "id": "reflektory",
+    "name": "Renowacja reflektorów",
+    "symbol": "◉",
+    "desc": "Z zażółconych w krystalicznie czyste. Z powłoką ochronną UV.",
+    "price": 300,
+    "durationMin": 120,
+    "excludes": []
+  },
+  {
+    "id": "skora",
+    "name": "Pielęgnacja skór",
+    "symbol": "α",
+    "desc": "Czyszczenie, kondycjonowanie i zabezpieczenie tapicerki skórzanej.",
+    "price": 350,
+    "durationMin": 180,
+    "excludes": []
+  }
+]

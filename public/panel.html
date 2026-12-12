@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel właściciela — Detailingowy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23d4af37'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Italianno&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/panel.css">
+</head>
+<body>
+  <!-- LOGOWANIE -->
+  <main class="login hidden" id="loginView">
+    <form class="card login-card" id="loginForm">
+      <div class="brand"><span class="brand-dot"></span><span class="brand-name">Detailingowy</span></div>
+      <h1 class="display">Panel <span class="script">właściciela</span></h1>
+      <div class="field">
+        <label for="pw">Hasło</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="error-box hidden" id="loginError" role="alert"></div>
+      <button class="btn" type="submit">Zaloguj →</button>
+    </form>
+  </main>
+
+  <!-- APLIKACJA -->
+  <div class="hidden" id="appView">
+    <header class="topbar">
+      <a class="brand" href="/panel"><span class="brand-dot"></span><span class="brand-name">Detailingowy</span><span class="mono tag">Panel</span></a>
+      <div class="topbar-right">
+        <a class="pill" href="/" target="_blank" rel="noopener">Strona rezerwacji ↗</a>
+        <button class="pill" id="logoutBtn">Wyloguj</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats" id="stats"></section>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab active" data-tab="week">Kalendarz</button>
+          <button role="tab" class="tab" data-tab="list">Lista</button>
+          <button role="tab" class="tab" data-tab="blocks">Blokady</button>
+        </div>
+        <div class="actions">
+          <button class="btn ghost small" id="addBlockBtn">+ Zablokuj termin</button>
+          <button class="btn small" id="addBookingBtn">+ Dodaj rezerwację</button>
+        </div>
+      </div>
+
+      <!-- tydzień -->
+      <section data-view="week">
+        <div class="week-nav">
+          <button class="cal-nav" id="weekPrev" aria-label="Poprzedni tydzień">‹</button>
+          <h2 class="display" id="weekTitle"></h2>
+          <button class="cal-nav" id="weekNext" aria-label="Następny tydzień">›</button>
+          <button class="btn ghost small" id="weekToday">Dziś</button>
+        </div>
+        <div class="week" id="week"></div>
+      </section>
+
+      <!-- lista -->
+      <section data-view="list" class="hidden">
+        <div class="filters">
+          <input class="input" id="search" placeholder="Szukaj: nazwisko, telefon, auto, numer…" type="search">
+          <select class="input" id="statusFilter">
+            <option value="">Wszystkie statusy</option>
+            <option value="nowa">Nowe</option>
+            <option value="potwierdzona">Potwierdzone</option>
+            <option value="zakonczona">Zakończone</option>
+            <option value="anulowana">Anulowane</option>
+          </select>
+          <select class="input" id="whenFilter">
+            <option value="upcoming">Nadchodzące</option>
+            <option value="past">Minione</option>
+            <option value="all">Wszystkie</option>
+          </select>
+        </div>
+        <div class="table-wrap card">
+          <table class="table">
+            <thead><tr><th>Termin</th><th>Klient</th><th>Auto</th><th>Usługi</th><th>Cena</th><th>Status</th></tr></thead>
+            <tbody id="listBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- blokady -->
+      <section data-view="blocks" class="hidden">
+        <p class="muted">Blokady wyłączają terminy z rezerwacji online (urlop, święto, wyjazd, prywatne zlecenie).</p>
+        <div class="blocks" id="blocksList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- szczegóły rezerwacji -->
+  <dialog class="modal" id="detailModal">
+    <div class="modal-inner" id="detailBody"></div>
+  </dialog>
+
+  <!-- dodawanie rezerwacji -->
+  <dialog class="modal" id="addModal">
+    <form class="modal-inner" id="addForm" novalidate>
+      <div class="modal-head">
+        <div><p class="mono gold">// Rezerwacja telefoniczna</p><h2 class="display">Dodaj rezerwację</h2></div>
+        <button type="button" class="x" data-close aria-label="Zamknij">×</button>
+      </div>
+      <div class="label">Usługi</div>
+      <div class="check-grid" id="addServices"></div>
+      <div class="grid2">
+        <div class="field"><label for="a-size">Wielkość auta</label><select id="a-size" name="size"></select></div>
+        <div class="field"><label for="a-price">Cena (zł)</label><input id="a-price" name="price" type="number" min="0" step="10" placeholder="automatycznie"></div>
+        <div class="field"><label for="a-date">Data</label><input id="a-date" name="date" type="date" required></div>
+        <div class="field"><label for="a-time">Godzina</label><input id="a-time" name="time" type="time" step="900" value="09:00" required></div>
+        <div class="field"><label for="a-name">Imię i nazwisko</label><input id="a-name" name="name" required></div>
+        <div class="field"><label for="a-phone">Telefon</label><input id="a-phone" name="phone" type="tel" required></div>
+        <div class="field"><label for="a-email">E-mail</label><input id="a-email" name="email" type="email"></div>
+        <div class="field"><label for="a-car">Auto</label><input id="a-car" name="car" required></div>
+        <div class="field span2"><label for="a-notes">Uwagi</label><textarea id="a-notes" name="notes" rows="2"></textarea></div>
+      </div>
+      <p class="mono" id="addQuote"></p>
+      <label class="check"><input type="checkbox" name="force"> Zapisz mimo kolizji z innym terminem</label>
+      <div class="error-box hidden" id="addError" role="alert"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" data-close>Anuluj</button>
+        <button type="submit" class="btn">Zapisz rezerwację</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- blokada -->
+  <dialog class="modal" id="blockModal">
+    <form class="modal-inner" id="blockForm" novalidate>
+      <div class="modal-head">
+        <div><p class="mono gold">// Niedostępność</p><h2 class="display">Zablokuj termin</h2></div>
+        <button type="button" class="x" data-close aria-label="Zamknij">×</button>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="b-from">Od dnia</label><input id="b-from" name="fromDate" type="date" required></div>
+        <div class="field"><label for="b-fromt">Od godziny</label><input id="b-fromt" name="fromTime" type="time" value="00:00"></div>
+        <div class="field"><label for="b-to">Do dnia</label><input id="b-to" name="toDate" type="date"></div>
+        <div class="field"><label for="b-tot">Do godziny</label><input id="b-tot" name="toTime" type="time" value="23:59"></div>
+        <div class="field span2"><label for="b-reason">Powód (widoczny tylko dla Ciebie)</label><input id="b-reason" name="reason" placeholder="np. urlop"></div>
+      </div>
+      <div class="error-box hidden" id="blockError" role="alert"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" data-close>Anuluj</button>
+        <button type="submit" class="btn">Zablokuj</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/assets/panel.js" type="module"></script>
+</body>
+</html>
